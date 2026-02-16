@@ -58,6 +58,7 @@ class ConversationListActivity : ComponentActivity() {
             }
         }
 
+        // crash on back action
         val callback = object : OnBackPressedCallback(
             true
         ) {

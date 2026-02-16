@@ -61,6 +61,7 @@ internal fun SnackbarHandler(
         events?.collect { event ->
             when (event) {
                 is ConversationListEvent.ConversationArchived -> {
+                    // doesn't dismiss previous unarchived snackbar
                     val result = snackbarHostState.showSnackbar(
                         message = String.format(archivedMessage, event.conversationIds.size),
                         actionLabel = archivedActionLabel,

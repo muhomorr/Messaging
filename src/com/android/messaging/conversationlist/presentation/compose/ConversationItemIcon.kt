@@ -1,6 +1,7 @@
 package com.android.messaging.conversationlist.presentation.compose
 
 import android.content.res.Configuration
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
@@ -26,7 +27,8 @@ internal fun ConversationItemIcon(
     conversation: ConversationListState.Loaded.ConversationRow
 ) {
     Box {
-        androidx.compose.animation.AnimatedVisibility(
+        // why no import
+        AnimatedVisibility(
             visible = !conversation.selected,
             enter = fadeIn(),
             exit = fadeOut()
@@ -37,7 +39,7 @@ internal fun ConversationItemIcon(
                 icon = conversation.icon
             )
         }
-        androidx.compose.animation.AnimatedVisibility(
+        AnimatedVisibility(
             visible = conversation.selected,
             enter = fadeIn(),
             exit = fadeOut()

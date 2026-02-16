@@ -46,6 +46,7 @@ import kotlinx.coroutines.flow.flowOf
 fun ConversationListScreen(
     state: ConversationListState
 ) {
+    // no Material 3 Expressive styling, no dynamic color scheme
     StatusBarColorScheme()
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -83,6 +84,7 @@ private fun ConversationListLoadedScreen(
         val columnState = rememberLazyListState()
         val isScrollingDown by rememberIsScrollingDown(columnState)
 
+        // no scroll bar
         LazyColumn(
             state = columnState
         ) {

@@ -1001,6 +1001,7 @@
 
     <string name="mark_as_read">Mark as read</string>
 
+<!--    string IDs are too generic-->
     <string name="error">Error</string>
     <string name="selected">Selected</string>
     <string name="more">More</string>

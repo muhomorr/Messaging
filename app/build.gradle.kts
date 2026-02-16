@@ -43,6 +43,7 @@ android {
         compose = true
     }
     composeOptions {
+        // French comment
         kotlinCompilerExtensionVersion = "1.5.15" // adapte à ta version
     }
 
@@ -83,6 +84,7 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"),
                     "../proguard.flags", "../proguard-release.flags")
+            // Release builds shouldn't have this. Create a staging build type instead
             signingConfig = signingConfigs.getByName("debug")
             if (useKeystoreProperties) {
                 signingConfig = signingConfigs.getByName("release")
@@ -115,6 +117,7 @@ dependencies {
     implementation("com.google.code.findbugs:jsr305:3.0.2")
     implementation("com.google.code.findbugs:jsr305:3.0.2")
 
+    // several cases of unspecified dependency version
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.12.4")
     implementation("androidx.compose.ui:ui")

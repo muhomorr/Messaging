@@ -28,6 +28,7 @@ import com.android.messaging.util.Trace;
 
 import androidx.appcompat.app.ActionBar;
 
+// why was the original activity kept?
 public class ConversationListActivity extends AbstractConversationListActivity {
     @Override
     protected void onCreate(final Bundle savedInstanceState) {

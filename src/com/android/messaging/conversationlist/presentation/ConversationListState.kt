@@ -124,6 +124,7 @@ fun ConversationListItem.toConversationRow(): ConversationListState.Loaded.Conve
     )
 }
 
+// unnecessary integer boxing
 fun getBottomMessageResId(conversationListItem: ConversationListItem): Int? =
     if (conversationListItem.isDraft) {
         R.string.conversation_list_item_view_draft_message

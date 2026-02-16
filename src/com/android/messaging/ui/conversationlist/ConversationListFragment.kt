@@ -45,6 +45,8 @@ private const val BUNDLE_ARCHIVED_MODE = "archived_mode"
 private const val BUNDLE_FORWARD_MESSAGE_MODE = "forward_message_mode"
 private const val VERBOSE = false
 private const val SAVED_INSTANCE_STATE_LIST_VIEW_STATE_KEY = "conversationListViewState"
+
+// why auto-convert this class to Kotlin?
 /**
  * Shows a list of conversations.
  */
@@ -294,6 +296,7 @@ class ConversationListFragment: Fragment(), ConversationListDataListener, Conver
         }
     }
 
+    // unused function
     fun dismissFab(): ViewPropertyAnimator? {
         // To prevent clicking while animating.
         startNewConversationButton?.setEnabled(false)
@@ -311,10 +314,12 @@ class ConversationListFragment: Fragment(), ConversationListDataListener, Conver
         }
     }
 
+    // unused function
     fun getHeroElementForTransition(): View? {
         return if(archiveMode) null else startNewConversationButton
     }
 
+    // unused function
     @VisibleForAnimation
     fun getRecyclerView(): RecyclerView? {
         return recyclerView

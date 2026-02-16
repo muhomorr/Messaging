@@ -3,6 +3,7 @@ package com.android.messaging.conversationlist.domain.repository
 import com.android.messaging.conversationlist.domain.model.ConversationListItem
 import kotlinx.coroutines.flow.Flow
 
+// why is interface in domain package and implementation is in data package
 interface ConversationListRepository {
     fun conversationsFlow(
         isArchived: Boolean

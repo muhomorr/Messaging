@@ -70,6 +70,7 @@ internal fun ConversationItemSwipeToDismissBox(
         enableDismissFromEndToStart = state.swipeEnabled,
         enableDismissFromStartToEnd = state.swipeEnabled,
         onDismiss = {
+            // crashes on repeated swipe to dismiss with stack overflow error
             state.onConversationSwiped(conversation)
         },
         backgroundContent = {

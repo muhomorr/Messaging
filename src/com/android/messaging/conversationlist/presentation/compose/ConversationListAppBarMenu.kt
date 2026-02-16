@@ -46,6 +46,7 @@ internal fun ConversationListAppBar(
         },
         actions = {
             if (state.displayActions) {
+                // no Block action, no Add contact action
                 IconButton(onClick = {
                     (state as? ConversationListState.Loaded)?.onDeleteActionClicked()
                 }) {

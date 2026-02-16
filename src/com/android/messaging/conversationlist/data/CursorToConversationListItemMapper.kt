@@ -9,6 +9,7 @@ import com.android.messaging.mmslib.pdu.PduHeaders
 import com.android.messaging.util.NotificationChannelUtil
 import com.android.messaging.util.PhoneUtils
 
+// namespace pollution for Cursor class
 fun Cursor.toConversationListItem(
     ignoreDraft: Boolean
 ): ConversationListItem {
@@ -123,6 +124,7 @@ private fun getConversationListIcon(
 ): ConversationListAvatar {
     val uri = uri?.toUri()
     if (uri != null) {
+        // inlining of constants from AvatarUriUtil which is bad for readability and maintainence
         if (uri.path == "/r") {
             return ConversationListAvatar.Media(uri.getQueryParameter("m").orEmpty())
         } else if (uri.path == "/l") {
@@ -141,6 +143,7 @@ private fun getConversationListIcon(
     return ConversationListAvatar.Default(name = uri?.getQueryParameter("i").orEmpty())
 }
 
+// bad location, should be next to column names or use a better interface for converting Cursor rows
 private const val COLUMN_INDEX_ID = 0
 private const val COLUMN_INDEX_NAME = 1
 private const val COLUMN_INDEX_ICON = 2

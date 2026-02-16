@@ -34,6 +34,7 @@ class ConversationListViewModel(
             }
             .map { items ->
                 when {
+                    // This state briefly flashes as items are being loaded, which is wrong
                     items.isEmpty() -> ConversationListState.Empty(
                         type = ConversationListState.Empty.Type.EMPTY,
                         onArchivedClickedMember = this@ConversationListViewModel::onArchivedClicked,
@@ -108,11 +109,12 @@ class ConversationListViewModel(
         if (currentlySelectedIds.value.isEmpty()) {
             return false
         } else {
-            viewModelScope.launch {
+            // no point in using a coroutine
+//            viewModelScope.launch {
                 currentlySelectedIds.update {
                     mutableSetOf()
                 }
-            }
+//            }
             return true
         }
     }
@@ -126,6 +128,7 @@ class ConversationListViewModel(
     }
 
     fun onConversationLongClicked(conversationRow: ConversationRow) {
+        // no point in using a coroutine
         viewModelScope.launch {
             currentlySelectedIds.update {
                 it.toMutableSet().apply {
@@ -148,6 +151,7 @@ class ConversationListViewModel(
     }
 
     fun onConversationSwiped(conversationRow: ConversationRow) {
+        // archiving is not a viewmodel-scoped action
         viewModelScope.launch(Dispatchers.IO) {
             conversationListRepository.archiveConversation(conversationRow.id)
             _events.tryEmit(ConversationListEvent.ConversationArchived(listOf(conversationRow.id)))
@@ -155,6 +159,7 @@ class ConversationListViewModel(
     }
 
     fun onUnarchiveClicked(conversationIds: List<String>) {
+        // unarchiving is not a viewmodel-scoped action
         viewModelScope.launch(Dispatchers.IO) {
             conversationListRepository.unarchiveConversations(conversationIds)
             _events.tryEmit(ConversationListEvent.ConversationUnarchived(conversationIds.size))

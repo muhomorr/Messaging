@@ -24,10 +24,13 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+// exported constant
 const val AUTHORITY = "${BuildConfig.APPLICATION_ID}.datamodel.MessagingContentProvider"
+// wrong constant name and these constants are not needed at all
 private const val CONTENT_AUTHORITY = "content://${AUTHORITY}/"
 private const val CONVERSATIONS_QUERY = "conversations"
 
+// string concat instead of typed Uri.Builder
 val CONVERSATIONS_URI = (CONTENT_AUTHORITY + CONVERSATIONS_QUERY).toUri()
 
 class ConversationListRepositoryImpl(
@@ -42,11 +45,13 @@ class ConversationListRepositoryImpl(
                 trySend(items).isSuccess
             }
 
+            // using background thread for callbacks is better
             val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
                 override fun onChange(selfChange: Boolean) {
                     launch { emitNow() }
                 }
 
+                // no need to override both onChange() overloads
                 override fun onChange(selfChange: Boolean, uri: Uri?) {
                     launch { emitNow() }
                 }
@@ -105,6 +110,7 @@ class ConversationListRepositoryImpl(
     }
 
     override suspend fun archiveConversations(conversationsId: List<String>) {
+        // can use an inline fun for getDatabase() + beginTransaction() + action + setTransactionSuccessful() + endTransaction()
         val db = DataModel.get().getDatabase()
         db.beginTransaction()
         try {
@@ -141,10 +147,11 @@ class ConversationListRepositoryImpl(
             getConversationProjection(),
             getQueryArgs(isArchived),
             null
-        )
+        ) ?: return emptyList<ConversationListItem>()
 
-        return buildList {
-            cursor?.use {
+        // should specify list capacity up front
+        return buildList(cursor.count) {
+            cursor.use {
                 while (it.moveToNext()) {
                     add(cursor.toConversationListItem(false))
                 }
@@ -195,17 +202,21 @@ class ConversationListRepositoryImpl(
             putStringArray(
                 ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS,
                 arrayOf(
+                    // inefficient toString()
                     (if (isArchived) 1 else 0).toString()
                 )
             )
 
             putString(
+                // should use QUERY_ARG_SORT_COLUMNS with QUERY_ARG_SORT_DIRECTION
                 ContentResolver.QUERY_ARG_SQL_SORT_ORDER,
                 "$COLUMN_NAME_SORT_TIMESTAMP DESC"
             )
         }
     }
 }
+
+// duplicated column IDs from com.android.messaging.datamodel.DatabaseHelper.ConversationColumns
 
 private const val COLUMN_NAME_ID = "_id"
 private const val COLUMN_NAME_NAME = "name"
